@@ -1,0 +1,16 @@
+---
+title: "Advent of Code - 2026"
+subtitle: "Day 2"
+format: html
+---
+
+Thinking out loud for this one. There's a robot that is following a path of colorful waypoints. The pattern of the waypoints are
+'roygbv' repeating. The robot is also given a program that also consists of waypoints. 
+
+"The robot always goes to the very next waypoint of the indicated color. So, if the robot were at a red waypoint, an instruction of o would cause it to travel a distance of 1 (to the waypoint directly in front of it), while an instruction of r would cause it to travel a distance of 6 before it found the next red waypoint."
+
+So a program of "roygbv" would be--staring at the r waypoint-- r would travel 6 spots to the next r waypoint. Then 1 spot to the "o" waypoint, then 1 for "y" etc etc so 6 + 1(5) = 11, as the total distance.
+
+For a program of "vbgyor", to get to v would be 5 distance. Another 5 to get to b, and continue more distances of 5 to get to the other waypoints so the total distance would b 5(6) = 30.
+
+I am taking a short break to think because this absolutely involves modulo arithmetic 
