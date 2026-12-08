@@ -1,0 +1,55 @@
+---
+title: "Advent of Code - 2026"
+subtitle: "Day 1"
+format: html
+---
+Libraries used!
+```{r}
+library(readr)
+library(tidyverse)
+```
+
+First, lets pull in the input data!
+
+```{r}
+library(readr)
+input_part_1 <- read_tsv("Day_1/input_part_1.txt", col_names = "ID")
+```
+We are looking for the three most common IDs! 
+
+So, lets get a count of the number of each unique ID 
+
+
+```{r}
+top_3_ids <- input_part_1 |>
+    count(ID, sort = TRUE) |>
+    top_n(3)
+
+top_3_ids
+```
+
+The IDs of our gizmos, contraptions, and appartuses are some combination of 140, 228, and 944!
+I could multiply them outright or
+
+
+```{r}
+prod(top_3_ids$ID)
+```
+
+Now we need to get the IDs of thingamabobs, thingamajigs, and screws.
+Which consequently are the three IDs that appear the least often!
+
+```{r}
+bottom_3_ids <- input_part_1 |>
+    count(ID, sort = TRUE) |>
+    top_n(-3)
+
+bottom_3_ids
+```
+
+The IDs of our thingamabobs, thingamajigs, and screws are some combo of 106, 303, and 435.
+
+```{r}
+prod(bottom_3_ids$ID)
+```
+And we're done with day 1!
