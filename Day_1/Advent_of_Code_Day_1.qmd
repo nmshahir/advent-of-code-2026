@@ -13,7 +13,7 @@ First, lets pull in the input data!
 
 ```{r}
 library(readr)
-input_part_1 <- read_tsv("Day_1/input_part_1.txt", col_names = "ID")
+input_part_1 <- read_tsv("input_part_1.txt", col_names = "ID")
 ```
 We are looking for the three most common IDs! 
 

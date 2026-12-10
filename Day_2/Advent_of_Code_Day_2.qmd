@@ -13,4 +13,92 @@ So a program of "roygbv" would be--staring at the r waypoint-- r would travel 6 
 
 For a program of "vbgyor", to get to v would be 5 distance. Another 5 to get to b, and continue more distances of 5 to get to the other waypoints so the total distance would b 5(6) = 30.
 
-I am taking a short break to think because this absolutely involves modulo arithmetic 
+I am taking a short break to think because this absolutely involves modulo arithmetic to be clever. 
+Alternatively, we could do the brute force way and just make a table of 36 pairs and their distances.
+Which I did
+
+```{r}
+library(readr)
+library(tidyverse)
+```
+
+Let input the robot's program and the waypoint table
+```{r}
+
+program<- read_csv("input_day_2.txt",col_names = "code")
+waypoint_dist <- read_csv("waypoint_table.txt",col_names = TRUE)
+```
+
+Now lets make a function to read in the program
+
+
+```{r}
+robot_route <- function(program, start_point, distance_table) {
+    i <- 1
+    total_distance <- 0
+    instructions <- str_split(program,"")[[1]] # yes I know it would probably be simpler in python
+    while(i < str_length(program)+1) {
+        start_end_dist_df <- distance_table |>
+            filter(start == start_point & end == instructions[i]) |>
+            select(distance)
+        total_distance = total_distance + start_end_dist_df$distance
+        start_point = instructions[i]
+        i <- i + 1
+        
+    }
+    
+    print(total_distance)
+}
+```
+
+Okay, lets test this!
+```{r}
+robot_route("roygbv","r",waypoint_dist)
+```
+Excellent, comes back as 11
+
+```{r}
+robot_route("vbgyor","r",waypoint_dist)
+```
+And this comes back as 30
+
+Now lets run it on the full program
+
+```{r}
+robot_route(program,"r",waypoint_dist)
+```
+
+# Part 2
+Okay, now we want the robot to take in the program and create an Un-Optimized program by picking the farthest waypoint from it's current position.
+
+So we need to take in the
+- start point
+- the existing steps in the program
+- identify the farthest waypoint
+- then drop the waypoint from the program
+- repeat
+
+```{r}
+
+get_next_waypoint <- function(start_point, program){
+
+    instructions <- str_split(program,"")[[1]] # making our program into a vector
+    instructions_df <- enframe(instructions) |>
+        select(value) |>
+        rename(start = value) |>
+        left_join(waypoint_dist, by = join_by(start))
+
+
+    #start_point_df <- waypoint_dist |>
+    #    filter(start == start_point) |>
+    #    arrange(distance) 
+    #next_waypoint <- start_point_df$end[1]
+    return(instructions_df)
+}
+```
+
+Testing the function
+
+```{r}
+get_next_waypoint("r","rvvvbg")
+```
